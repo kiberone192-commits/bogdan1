@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Любимой маме ❤️</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg,#ffe1eb,#fff5f7,#ffc5d8);
+    color: #9e2852;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+h1 {
+    font-size: clamp(38px,7vw,65px);
+    text-shadow: 2px 3px 8px #e99bb5;
+}
+
+.hero p {
+    font-size: 22px;
+}
+
+.rose {
+    font-size: 90px;
+    animation: float 3s infinite;
+}
+
+button {
+    background: #e94e7c;
+    border: none;
+    color: white;
+    padding: 16px 30px;
+    margin: 12px;
+    border-radius: 35px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 5px 15px #b83a6550;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #c72e60;
+}
+
+section {
+    padding: 65px 20px;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.card {
+    width: 280px;
+    background: #fffafa;
+    border-radius: 25px;
+    padding: 25px;
+    box-shadow: 0 8px 25px #b83a6530;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card h2 {
+    color: #d83c70;
+}
+
+#letter {
+    display: none;
+    background: white;
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 35px;
+    border-radius: 25px;
+    font-size: 20px;
+    line-height: 1.8;
+    box-shadow: 0 8px 25px #b83a6530;
+    animation: appear 1s;
+}
+
+.final {
+    background: #fbd0df;
+    border-radius: 35px;
+    margin: 30px auto;
+    max-width: 800px;
+}
+
+footer {
+    padding: 35px;
+}
+
+.petal {
+    position: fixed;
+    top: -30px;
+    pointer-events: none;
+    animation: fall 7s linear forwards;
+    z-index: 10;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes float {
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes appear {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+    <div class="rose">🌹</div>
+    <h1>С Днём матери!</h1>
+    <p>Мамочка, ты самая лучшая на свете! ❤️</p>
+    <p>Этот маленький сайт создан специально для тебя.</p>
+    <button onclick="goToCards()">Открыть мой подарок 💌</button>
+</div>
+
+<section id="cards">
+    <h1>Мамочка, я хочу сказать... 💗</h1>
+    <p>Выбери открытку и нажми на неё!</p>
+
+    <div class="cards">
+        <div class="card">
+            <h2>🌹 Спасибо!</h2>
+            <p>За твою заботу и доброту.</p>
+            <button onclick="showLetter(0)">Открыть</button>
+        </div>
+
+        <div class="card">
+            <h2>💖 Люблю!</h2>
+            <p>Ты самый дорогой человек!</p>
+            <button onclick="showLetter(1)">Открыть</button>
+        </div>
+
+        <div class="card">
+            <h2>🌷 Счастья!</h2>
+            <p>Пусть каждый день будет прекрасным!</p>
+            <button onclick="showLetter(2)">Открыть</button>
+        </div>
+    </div>
+
+    <div id="letter"></div>
+</section>
+
+<section class="final">
+    <div style="font-size:65px">💐🌹💐</div>
+    <h1>Я тебя очень люблю!</h1>
+    <p style="font-size:22px">
+        Спасибо, что ты у меня есть, мамочка!
+    </p>
+    <p style="font-size:35px">❤️❤️❤️</p>
+    <button onclick="surprise()">Нажми на сюрприз 🎁</button>
+    <div id="surprise"></div>
+</section>
+
+<footer>
+    Сделано с любовью специально для мамы ❤️
+    <p>🌸 С Днём матери! 🌸</p>
+</footer>
+
+<script>
+function goToCards() {
+    document.getElementById("cards").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+const messages = [
+    `<h2>🌹 Спасибо, мамочка!</h2>
+    Спасибо за твою заботу, поддержку,
+    доброту и бесконечную любовь.
+    Ты делаешь каждый мой день лучше! 💗`,
+
+    `<h2>💖 Я тебя люблю!</h2>
+    Ты самый близкий и дорогой человек.
+    Я очень счастлив(а), что именно ты моя мама!
+    Крепко ценю каждый момент с тобой! 🌷`,
+
+    `<h2>🌷 Желаю счастья!</h2>
+    Желаю тебе здоровья, радости,
+    исполнения желаний и побольше улыбок.
+    Пусть все цветы мира будут у твоих ног! 🌹`
+];
+
+function showLetter(n) {
+    const letter = document.getElementById("letter");
+    letter.innerHTML = messages[n];
+    letter.style.display = "block";
+    letter.scrollIntoView({behavior:"smooth"});
+}
+
+function surprise() {
+    document.getElementById("surprise").innerHTML =
+    `<h2>🎉 Ты — лучшая мама на свете!</h2>
+    <p style="font-size:24px">🌹💗🌹💗🌹</p>
+    <p>Миллион поцелуев и обнимашек!</p>`;
+}
+
+function createPetal() {
+    const p = document.createElement("div");
+    p.className = "petal";
+    p.innerHTML = ["🌸","💗","🌹"][Math.floor(Math.random()*3)];
+    p.style.left = Math.random()*100+"vw";
+    p.style.fontSize = (18+Math.random()*20)+"px";
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),7000);
+}
+
+setInterval(createPetal,500);
+</script>
+
+</body>
+</html>
